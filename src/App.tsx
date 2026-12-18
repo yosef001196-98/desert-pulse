@@ -9,7 +9,7 @@ import { BEACON_POS } from './game/store'
 
 export default function App() {
   const s = useGame()
-  const [started, setStarted] = useState(false)
+  const [started, setStarted] = useState(() => typeof location !== 'undefined' && !!new URLSearchParams(location.search).get('shot'))
   const [showQuests, setShowQuests] = useState(false)
   const joyRef = useRef<HTMLDivElement>(null)
   const count = s.beacons.filter(Boolean).length
@@ -51,7 +51,7 @@ export default function App() {
 
   return (
     <div className="app" style={{ ['--accent' as any]: palette.accent, ['--pulse' as any]: palette.pulse }}>
-      <Canvas shadows dpr={[1, 1.75]} camera={{ position: [0, 9.5, 18], fov: 52 }} gl={{ antialias: true }}>
+      <Canvas shadows dpr={[1, 1.5]} camera={{ position: [0, 9.5, 18], fov: 52 }} gl={{ antialias: true }}>
         <Suspense fallback={null}><Scene /></Suspense>
       </Canvas>
 
@@ -79,7 +79,17 @@ export default function App() {
       <div className="hud minimap" data-testid="minimap">
         <div className="zone-name">📍 {s.zone}</div>
         <svg viewBox="-60 -60 120 120">
-          <circle cx="0" cy="0" r="56" fill="rgba(224,170,110,.25)" stroke="rgba(255,214,150,.6)" />
+          <circle cx="0" cy="0" r="56" fill="rgba(67,160,71,.35)" stroke="rgba(180,255,190,.6)" />
+          <ellipse cx="-38" cy="10" rx="15" ry="10.5" fill="rgba(42,157,184,.85)" />
+          <ellipse cx="31" cy="4" rx="6.5" ry="4.6" fill="rgba(42,157,184,.8)" />
+          <g stroke="#3a3f46" strokeWidth="3.4" strokeLinecap="round">
+            <line x1="0" y1="44" x2="0" y2="-40" /><line x1="-22" y1="24" x2="22" y2="24" />
+            <line x1="0" y1="-2" x2="-33" y2="-2" /><line x1="0" y1="-14" x2="35" y2="-14" />
+            <line x1="0" y1="36" x2="26" y2="36" />
+          </g>
+          <g stroke="#f7e9a0" strokeWidth="0.7" strokeDasharray="2.4 2.4">
+            <line x1="0" y1="44" x2="0" y2="-40" /><line x1="-22" y1="24" x2="22" y2="24" />
+          </g>
           {ZONES.map(z=><circle key={z.name} cx={z.pos[0]} cy={z.pos[1]} r="3.2" fill={z.color} />)}
           {BEACON_POS.map(([x,,z],i)=><circle key={i} cx={x} cy={z} r="2.6" fill={s.beacons[i]?'#51d88a':'#fff'} />)}
           {CHEST_POS.map(([x,z],i)=>!s.chestsOpened.includes(i)&&<rect key={i} x={x-1.6} y={z-1.6} width="3.2" height="3.2" fill="#ffd76a" />)}
@@ -203,7 +213,7 @@ export default function App() {
       {!started && (
         <div className="overlay">
           <div className="card intro">
-            <div className="ending-icon">🏜️</div>
+            <div className="ending-icon">🌳</div>
             <h2>{t('title')}</h2>
             <p className="line">{t('intro.body')}</p>
             <p className="saved">{t('intro.controls')}</p>

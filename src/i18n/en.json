@@ -32,13 +32,13 @@
     },
     "idle": [
       "I'm Taneen, your little companion. If you're lost, follow my hum… I never get lost, I just like circling.",
-      "The desert has been silent for a hundred years. Notice how it's listening to us now?",
+      "The green valley has been silent for a hundred years, but the trees and lake hear us now.",
       "Find treasure and we split it. Find a riddle and it's all yours, hero.",
-      "Sand, sand, sand… then a beacon. I know the map, you just walk."
+      "Road, trees, lake… then a signal tower. I know the map, you just walk."
     ],
     "name": "Taneen",
     "obeliskSleeping": "The obelisk is asleep and dreaming. Light the three beacons first, then wake it.",
-    "reset": "We start again, hero. The desert is still silent, and the beacons are waiting."
+    "reset": "We start again, hero. The valley is still silent, and the signal towers are waiting."
   },
   "dialogue": {
     "leave": "Walk away for now",
@@ -72,16 +72,16 @@
     "talkObelisk": "🗿 Speak to the obelisk (E)"
   },
   "intro": {
-    "body": "A full desert world: explore camp, oasis, canyon and ruins, fight beasts and bandits, earn gold and gems, buy outfits and weapons at Layla shop, light the three beacons and face the obelisk for one of three endings.",
+    "body": "A living green world: a village with real buildings and roads, a great lake with boats, forests, fields and farms. Explore, fight beasts and bandits, earn gold and gems, buy outfits and weapons at Layla shop, light the three signal towers and face the obelisk for one of three endings.",
     "controls": "WASD move · Shift sprint · Space jump · E interact · F shoot · Q heal · mobile: joystick and buttons",
-    "loading": "⏳ Preparing the desert…",
+    "loading": "⏳ Preparing the green valley…",
     "start": "▶ Start the journey"
   },
   "objective": {
-    "beacons": "Light the pulse beacons ({{count}}/3) — walk close and press E",
+    "beacons": "Light the signal towers ({{count}}/3) — walk close and press E",
     "done": "The journey is complete 🌅",
     "obelisk": "Go to the obelisk in the center and press E ✨"
   },
-  "subtitle": "Pulse of the Desert · Ruins of the Listeners",
-  "title": "DESERT PULSE"
+  "subtitle": "Green Pulse · Valley of the Listeners",
+  "title": "GREEN PULSE"
 }

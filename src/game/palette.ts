@@ -1,18 +1,18 @@
 import { formatHex, oklch } from 'culori'
-import { sandDark, amberDark } from '@radix-ui/colors'
+import { grassDark, greenDark } from '@radix-ui/colors'
 
-// OKLCH desert palette generated with Culori, anchored on Radix scales.
+// OKLCH green-valley palette generated with Culori, anchored on Radix scales.
 export const palette = {
-  sand: formatHex(oklch({ mode: 'oklch', l: 0.78, c: 0.09, h: 75 }))!,
-  dune: formatHex(oklch({ mode: 'oklch', l: 0.62, c: 0.11, h: 62 }))!,
-  ember: formatHex(oklch({ mode: 'oklch', l: 0.72, c: 0.16, h: 48 }))!,
-  pulse: formatHex(oklch({ mode: 'oklch', l: 0.85, c: 0.15, h: 95 }))!,
-  moon: formatHex(oklch({ mode: 'oklch', l: 0.82, c: 0.06, h: 240 }))!,
-  ink: sandDark.sand1,
-  panel: sandDark.sand3,
-  border: sandDark.sand7,
-  text: sandDark.sand12,
-  muted: sandDark.sand11,
-  accent: amberDark.amber9,
-  accentText: amberDark.amber11,
+  sand: formatHex(oklch({ mode: 'oklch', l: 0.78, c: 0.12, h: 140 }))!,
+  dune: formatHex(oklch({ mode: 'oklch', l: 0.62, c: 0.13, h: 145 }))!,
+  ember: formatHex(oklch({ mode: 'oklch', l: 0.72, c: 0.16, h: 55 }))!,
+  pulse: formatHex(oklch({ mode: 'oklch', l: 0.85, c: 0.16, h: 135 }))!,
+  moon: formatHex(oklch({ mode: 'oklch', l: 0.82, c: 0.07, h: 230 }))!,
+  ink: grassDark.grass1,
+  panel: grassDark.grass3,
+  border: grassDark.grass7,
+  text: grassDark.grass12,
+  muted: grassDark.grass11,
+  accent: greenDark.green9,
+  accentText: greenDark.green11,
 }

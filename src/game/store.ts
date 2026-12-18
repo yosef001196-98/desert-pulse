@@ -136,7 +136,7 @@ export const useGame = create<GameState>((set, get) => ({
   coins: 60, gems: 0, health: 100, maxHealth: 100, ammo: 36, potions: 1, food: 1,
   weapon: 'revolver', ownedWeapons: ['revolver'], outfit: 'explorer', ownedOutfits: ['explorer'],
   kills: 0, chestsOpened: [], questsClaimed: [], nearShop: false, nearNpc: '', nearChest: -1,
-  shopOpen: false, npcTalk: '', dead: false, playerPos: [0, 30], zone: 'مخيم القرية', hitMark: 0,
+  shopOpen: false, npcTalk: '', dead: false, playerPos: [0, 34], zone: 'القرية الخضراء', hitMark: 0,
   setReady: (ready) => set({ ready }),
   setRecast: (recastStatus) => set({ recastStatus }),
   setNear: (nearBeacon, nearObelisk) => {
@@ -261,8 +261,8 @@ export const useGame = create<GameState>((set, get) => ({
   equip: (kind,id) => { set(kind==='weapon'?{weapon:id}:{outfit:id}); persist(get()) },
   usePotion: () => { const s=get(); if(s.potions>0&&s.health<s.maxHealth){ set({potions:s.potions-1,health:Math.min(s.maxHealth,s.health+55)}); showToast(set,'🧪 صحتك رجعت!'); persist(get()) }
     else if(s.food>0&&s.health<s.maxHealth){ set({food:s.food-1,health:Math.min(s.maxHealth,s.health+25)}); showToast(set,'🍖 أكلت ورجعت طاقتك'); persist(get()) } },
-  spendAmmo: () => { const s=get(); if(s.ammo<=0){ showToast(set,'🔫 الذخيرة خلصت! اشتري من ليلى في المخيم'); return false } set({ammo:s.ammo-1}); return true },
-  hurt: (dmg) => { const s=get(); if(s.dead) return; const health=Math.max(0,s.health-dmg); set({health,dead:health<=0,hitMark:Date.now()}); if(health<=0) showToast(set,'💀 وقعت في الرمل… طنين هيصحيك في المخيم',4000); persist(get()) },
+  spendAmmo: () => { const s=get(); if(s.ammo<=0){ showToast(set,'🔫 الذخيرة خلصت! اشتري من ليلى في القرية'); return false } set({ammo:s.ammo-1}); return true },
+  hurt: (dmg) => { const s=get(); if(s.dead) return; const health=Math.max(0,s.health-dmg); set({health,dead:health<=0,hitMark:Date.now()}); if(health<=0) showToast(set,'💀 وقعت على العشب… طنين هيصحيك في القرية',4000); persist(get()) },
   killEnemy: (kind) => { const loot:Record<string,[number,number,number]>={scorpion:[18,0,2],wolf:[26,1,3],husk:[40,2,4],bandit:[65,2,8]}
     const [c,g,a]=loot[kind]??[20,0,2]; set({kills:get().kills+1,coins:get().coins+c,gems:get().gems+g,ammo:get().ammo+a,hitMark:Date.now()})
     showToast(set,`⚔️ هزمت العدو! +${c} 🪙${g?` +${g} 💎`:''} +${a} ذخيرة`); jsfxrCoin(); checkQuests(set,get); persist(get()) },
@@ -271,5 +271,5 @@ export const useGame = create<GameState>((set, get) => ({
     showToast(set,'🧰 صندوق كنز! +90 🪙 +3 💎 +12 ذخيرة +جرعة',4200); jsfxrCoin(); checkQuests(set,get); persist(get()) },
   toggleShop: (open) => set({shopOpen: open ?? !get().shopOpen}),
   talkNpc: (npcTalk) => set({npcTalk}),
-  respawn: () => { set({health:get().maxHealth,dead:false,coins:Math.max(0,get().coins-20)}); showToast(set,'🏕️ صحيت في المخيم (-20 🪙)'); persist(get()) },
+  respawn: () => { set({health:get().maxHealth,dead:false,coins:Math.max(0,get().coins-20)}); showToast(set,'🏡 صحيت في القرية (-20 🪙)'); persist(get()) },
 }))

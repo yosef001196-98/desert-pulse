@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build signed installable Desert-Pulse.apk (WebView wrapper, no Gradle).
+# Build signed installable Green-Pulse.apk (WebView wrapper, no Gradle).
 set -euo pipefail
 cd "$(dirname "$0")"
 npm run build
@@ -32,8 +32,8 @@ if [ ! -f "$KEYSTORE" ]; then
 fi
 mkdir -p release
 "$BT/apksigner" sign --ks "$KEYSTORE" --ks-pass pass:android --key-pass pass:android \
-  --out release/Desert-Pulse.apk android/build/apk/app-aligned.apk
-"$BT/apksigner" verify --verbose release/Desert-Pulse.apk | head -5
-"$BT/aapt2" dump badging release/Desert-Pulse.apk | head -8
-ls -lh release/Desert-Pulse.apk
-echo "APK ready: release/Desert-Pulse.apk"
+  --out release/Green-Pulse.apk android/build/apk/app-aligned.apk
+"$BT/apksigner" verify --verbose release/Green-Pulse.apk | head -5
+"$BT/aapt2" dump badging release/Green-Pulse.apk | head -8
+ls -lh release/Green-Pulse.apk
+echo "APK ready: release/Green-Pulse.apk"

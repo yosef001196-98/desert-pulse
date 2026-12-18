@@ -1,4 +1,4 @@
-# DESERT PULSE — Architecture
+# GREEN PULSE — Architecture (v2.0 green-world remake)
 
 Vertical slice integrating the studio toolchain. React + TypeScript + Vite,
 React Three Fiber scene, Rapier physics stepped in `useFrame`, Zustand as the
@@ -43,7 +43,7 @@ stateDiagram-v2
 | Rapier | player ball body, arena walls, pillars, pushable crates, jump |
 | three-mesh-bvh | accelerated raycast; click ground → ping marker |
 | Recast & Detour | navmesh baked at init; companion drone patrols computed path between beacons (HUD chip shows point count; straight-line fallback if WASM fails) |
-| Culori OKLCH + Radix Colors | `src/game/palette.ts` desert palette + sand/amber scales |
+| Culori OKLCH + Radix Colors | `src/game/palette.ts` green-valley palette + grass/green scales |
 | Tone.js + jsfxr | procedural chimes + coin SFX, no audio files |
 | glTF-Transform / Draco / KTX2 | `public/ruin-prop-optimized.glb` is the wave4 glTF-Transform-optimized asset (150,428 → 27,496 B; Draco variant 23,736 B documented in wave4 README); `public/test-texture.ktx2` is the KTX2/Basis sample. KTX2 texture is shipped but not bound to a material in this slice (needs KTX2Loader transcoder setup) |
 | Playwright | `tests/smoke.mjs` — preview server, desktop+mobile screenshots, HUD asserts, key simulation, console-error gate |
@@ -55,3 +55,14 @@ stateDiagram-v2
 - Recast navmesh is a flat arena plane (no obstacle carving); path is real Detour output.
 - No character animation/rig; stylized primitive cowboy with bob + facing.
 - Bundle is large (~7 MB dist) because Rapier/Recast WASM-compat + Drei are inlined; code-splitting is a follow-up.
+
+## v2.0 green world
+Lush valley replacing the desert: canvas-generated textures (grass, asphalt with
+lane markings, sidewalks, brick/plaster walls, roof tiles, wood, stone), paved
+road network (main avenue, village street, lake/forest/farm roads) with curbs,
+crosswalks and street lamps, detailed houses + shop + town-hall clock tower,
+animated-shader lake with sandy shore, wooden dock and sailboat, east pond,
+waterfall cliff, instanced broadleaf/pine forest, bushes, flowers, grass tufts,
+reeds and farm crops, blue sky with drifting clouds and green mountain ring.
+Beacons are now signal towers: lake lighthouse, stone forest tower, wooden
+watchtower. QA camera presets: `?shot=village|lake|forest|plaza|farm`.
