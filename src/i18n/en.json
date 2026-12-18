@@ -1,0 +1,87 @@
+{
+  "beacons": [
+    {
+      "echo": "“If you heard me, then someone in this world is still calling your name.”",
+      "name": "Beacon of the Call",
+      "voice": "A mother's voice rises from the stone as if she never left: “Come back before the sun sleeps… dinner is getting cold, and the door is open.”"
+    },
+    {
+      "echo": "Then distant water… and a single drop falling in the dark.",
+      "name": "Beacon of Thirst",
+      "voice": "An old guardian laughs, breathless: “We gave water to strangers before our own children… that's why the well never dried. We did.”"
+    },
+    {
+      "echo": "“If you forget someone's name, say it out loud. Names live when they are spoken.”",
+      "name": "Beacon of Names",
+      "voice": "A little girl counts on her fingers: “Salem… Naima… my father… and the man who sang to the camels.”"
+    }
+  ],
+  "companion": {
+    "allLit": "All three are lit! Head to the obelisk in the center — and careful, it asks heavy questions.",
+    "beacon": [
+      "Did you hear that call? Someone was waiting for someone… and still is.",
+      "That thirst isn't only for water, my friend. Keep going, one left.",
+      "The names are being spoken again! The obelisk is awake… I can hear its heart."
+    ],
+    "choiceMoon": "The moon well… you have a tender heart, but remember: dreams make us forget too.",
+    "choiceSun": "The sun gate? You like your truth straight, no softening.",
+    "ending": {
+      "erase": "The pulse sleeps again… I'll miss the voices, but I trust you.",
+      "guard": "You're the Last Listener now, my friend. I'm with you; we'll carry this secret together.",
+      "release": "The voice is back for everyone! I'll sing along — my voice is lovely, by the way."
+    },
+    "idle": [
+      "I'm Taneen, your little companion. If you're lost, follow my hum… I never get lost, I just like circling.",
+      "The desert has been silent for a hundred years. Notice how it's listening to us now?",
+      "Find treasure and we split it. Find a riddle and it's all yours, hero.",
+      "Sand, sand, sand… then a beacon. I know the map, you just walk."
+    ],
+    "name": "Taneen",
+    "obeliskSleeping": "The obelisk is asleep and dreaming. Light the three beacons first, then wake it.",
+    "reset": "We start again, hero. The desert is still silent, and the beacons are waiting."
+  },
+  "dialogue": {
+    "leave": "Walk away for now",
+    "memoryClose": "Continue the journey",
+    "memoryTitle": "A memory from the {{name}}",
+    "title": "🗿 The obelisk speaks"
+  },
+  "ending": {
+    "again": "Play again and try another ending",
+    "erase": {
+      "icon": "🌑",
+      "title": "Ending of Burial — the chosen silence"
+    },
+    "guard": {
+      "icon": "⭐",
+      "title": "Ending of Guardianship — the Last Listener"
+    },
+    "release": {
+      "icon": "🏮",
+      "title": "Ending of Release — the voice returns to all"
+    },
+    "saved": "💾 Your progress is saved on your device (Dexie)"
+  },
+  "hud": {
+    "activate": "⚡ Light the {{name}} (E)",
+    "controls": "WASD move · Shift sprint · Space jump · E interact · F shoot · Q heal",
+    "jump": "Jump",
+    "lang": "عربي",
+    "reset": "↺ Restart",
+    "sound": "Sound",
+    "talkObelisk": "🗿 Speak to the obelisk (E)"
+  },
+  "intro": {
+    "body": "A full desert world: explore camp, oasis, canyon and ruins, fight beasts and bandits, earn gold and gems, buy outfits and weapons at Layla shop, light the three beacons and face the obelisk for one of three endings.",
+    "controls": "WASD move · Shift sprint · Space jump · E interact · F shoot · Q heal · mobile: joystick and buttons",
+    "loading": "⏳ Preparing the desert…",
+    "start": "▶ Start the journey"
+  },
+  "objective": {
+    "beacons": "Light the pulse beacons ({{count}}/3) — walk close and press E",
+    "done": "The journey is complete 🌅",
+    "obelisk": "Go to the obelisk in the center and press E ✨"
+  },
+  "subtitle": "Pulse of the Desert · Ruins of the Listeners",
+  "title": "DESERT PULSE"
+}

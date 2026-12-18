@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Secrets — never commit real keys. Only .env.example is tracked.
+.env
+.env.*
+!.env.example
+.env.local
+
+android/build/
+android/app/src/main/assets/www/
+release/
